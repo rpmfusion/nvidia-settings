@@ -2,8 +2,8 @@
 
 Name:           nvidia-settings
 Epoch:          3
-Version:        620.70.06
-Release:        2%{?dist}
+Version:        620.73.04
+Release:        1%{?dist}
 Summary:        Configure the NVIDIA graphics driver
 
 License:        GPLv2+
@@ -71,7 +71,7 @@ popd
   NV_VERBOSE=1 \
   STRIP_CMD=true NV_KEEP_UNSTRIPPED_BINARIES=1 \
   X_LDFLAGS="-L%{_libdir}" \
-  CC_ONLY_CFLAGS="%{optflags}"
+  CC_ONLY_CFLAGS="%{optflags} -Wno-deprecated-declarations"
 (cd src/_out/Linux_*/ ; for i in %{name} libnvidia-gtk3.so libnvidia-wayland-client.so; do cp $i.unstripped $i; done ; cd -)
 
 
@@ -125,6 +125,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdat
 
 
 %changelog
+* Thu Nov 19 2026 Leigh Scott <leigh123linux@gmail.com> - 3:620.73.04-1
+- Update to 620.73.04 release
+
 * Mon Nov 09 2026 Leigh Scott <leigh123linux@gmail.com> - 3:620.70.06-2
 - Fix missing wayland linking (rfbz#7587)
 
